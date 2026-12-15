@@ -418,6 +418,11 @@ export default function Character() {
 
   return (
     <div id="character-container">
+      {!claim && (
+        <div id="character-unclaimed">
+          CLICK HERE TO ACTIVATE LINDSEY
+        </div>
+      )}
       <img id="lindsey-lipless" src="lindsey_lipless.png" />
       <img
         ref={lipsRef}

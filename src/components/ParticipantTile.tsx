@@ -8,7 +8,11 @@ export function ParticipantTile({
   videoTrack,
   audioTrack,
   host = false,
-}: TileState & { host?: boolean }) {
+  children,
+}: TileState & {
+  host?: boolean;
+  children?: React.ReactNode | ((videoEl: HTMLVideoElement | null) => React.ReactNode);
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -36,11 +40,15 @@ export function ParticipantTile({
     .filter(Boolean)
     .join(' ');
 
+  const overlay =
+    typeof children === 'function' ? children(videoRef.current) : children;
+
   return (
     <div className={classes}>
       {!videoTrack && <div className="placeholder">{label.slice(0, 2).toUpperCase()}</div>}
       <video ref={videoRef} autoPlay playsInline muted={isLocal} />
       {!isLocal && <audio ref={audioRef} autoPlay />}
+      {overlay}
       {!host && (
         <div className="label">
           <span className="name">{label}</span>

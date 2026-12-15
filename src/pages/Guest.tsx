@@ -1,5 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { ParticipantTile } from "../components/ParticipantTile";
+import { VideoFrameOverlay } from "../components/VideoFrameOverlay";
+import type { VideoBox } from "../lib/boxes";
 import { useLiveKitRoom } from "../hooks/useLiveKitRoom";
 import { CHARACTER_EVENT, CHARACTER_TOPIC, HOST_IDENTITY } from "../lib/config";
 import type { CharacterClaimMessage } from "../types";
@@ -96,6 +98,11 @@ export default function Guest() {
   const isErrored = status.startsWith("error:");
   const hasHost = tiles.has(HOST_IDENTITY);
 
+  const handleBoxActivate = useCallback((box: VideoBox) => {
+    // The character box: claim flow goes here once the screen region is tuned.
+    console.log("box activated", box.id);
+  }, []);
+
   // Everything below is referenced only by JSX commented out while reviewing
   // the look; it returns with the screen-to-button mapping.
   void connected;
@@ -127,9 +134,17 @@ export default function Guest() {
         </div>
         */}
         <div className={hasHost ? "grid stage" : "grid"}>
-          {Array.from(tiles.values()).map((tile) => (
-            <ParticipantTile key={tile.identity} {...tile} host={tile.identity === HOST_IDENTITY} />
-          ))}
+          {Array.from(tiles.values()).map((tile) =>
+            tile.identity === HOST_IDENTITY ? (
+              <ParticipantTile key={tile.identity} {...tile} host>
+                {(videoEl) => (
+                  <VideoFrameOverlay videoEl={videoEl} onBoxActivate={handleBoxActivate} />
+                )}
+              </ParticipantTile>
+            ) : (
+              <ParticipantTile key={tile.identity} {...tile} />
+            ),
+          )}
         </div>
         {/*
               <button
