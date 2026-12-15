@@ -1,7 +1,14 @@
 import { useEffect, useRef } from 'react';
 import type { TileState } from '../types';
 
-export function ParticipantTile({ label, isLocal, speaking, videoTrack, audioTrack }: TileState) {
+export function ParticipantTile({
+  label,
+  isLocal,
+  speaking,
+  videoTrack,
+  audioTrack,
+  host = false,
+}: TileState & { host?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -25,16 +32,20 @@ export function ParticipantTile({ label, isLocal, speaking, videoTrack, audioTra
     };
   }, [audioTrack, isLocal]);
 
-  const classes = ['tile', isLocal && 'mirrored', speaking && 'speaking'].filter(Boolean).join(' ');
+  const classes = ['tile', host && 'host', isLocal && 'mirrored', speaking && 'speaking']
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={classes}>
       {!videoTrack && <div className="placeholder">{label.slice(0, 2).toUpperCase()}</div>}
       <video ref={videoRef} autoPlay playsInline muted={isLocal} />
       {!isLocal && <audio ref={audioRef} autoPlay />}
-      <div className="label">
-        <span className="name">{label}</span>
-      </div>
+      {!host && (
+        <div className="label">
+          <span className="name">{label}</span>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,12 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { ParticipantTile } from "../components/ParticipantTile";
 import { useLiveKitRoom } from "../hooks/useLiveKitRoom";
-import {
-  HORN_EVENT_TYPE,
-  HORN_TOPIC,
-  CHARACTER_EVENT,
-  CHARACTER_TOPIC,
-} from "../lib/config";
+import { CHARACTER_EVENT, CHARACTER_TOPIC, HOST_IDENTITY } from "../lib/config";
 import type { CharacterClaimMessage } from "../types";
 import "../App.css";
 
@@ -99,14 +94,29 @@ export default function Guest() {
   }, [sendData, myIdentity, micEnabled, toggleMic]);
 
   const isErrored = status.startsWith("error:");
+  const hasHost = tiles.has(HOST_IDENTITY);
 
+  // Everything below is referenced only by JSX commented out while reviewing
+  // the look; it returns with the screen-to-button mapping.
+  void connected;
+  void connect;
+  void isMine;
+  void taken;
+  void claimCharacter;
+  void releaseCharacter;
+  void isErrored;
+
+  /*
   const honk = () => {
     sendData({ type: HORN_EVENT_TYPE }, { topic: HORN_TOPIC });
   };
+*/
 
   return (
     <div className="page">
       <main>
+        {/* Hidden while reviewing the look; connection status comes back with
+            the screen-to-button mapping.
         <div className="status">
           {status}
           {isErrored && (
@@ -115,12 +125,14 @@ export default function Guest() {
             </button>
           )}
         </div>
-        <div className="grid">
+        */}
+        <div className={hasHost ? "grid stage" : "grid"}>
           {Array.from(tiles.values()).map((tile) => (
-            <ParticipantTile key={tile.identity} {...tile} />
+            <ParticipantTile key={tile.identity} {...tile} host={tile.identity === HOST_IDENTITY} />
           ))}
         </div>
-        <button
+        {/*
+              <button
           type="button"
           className="primary horn-button"
           disabled={!connected}
@@ -128,8 +140,10 @@ export default function Guest() {
         >
           🎉 honk the horn
         </button>
+          */}
 
-        {/* Character claim */}
+        {/* Character claim: hidden while reviewing the look. Clicking the
+            host's frame region will trigger this instead.
         <div className="status" style={{ marginTop: 8 }}>
           {taken
             ? isMine
@@ -145,6 +159,7 @@ export default function Guest() {
         >
           {isMine ? "release character" : "be the character"}
         </button>
+        */}
       </main>
     </div>
   );
