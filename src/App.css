@@ -296,3 +296,22 @@ footer button {
   text-align: center;
   padding: 2rem;
 }
+/* Live "not broadcasting" countdown shown on /guest when the host is not on
+   camera. Sized like #character-unclaimed so the screen the host films keeps a
+   consistent full-viewport look, scaled down for the longer sentence. */
+#broadcast-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 8vmin;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  text-align: center;
+  padding: 2rem;
+}

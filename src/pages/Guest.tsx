@@ -5,6 +5,7 @@ import type { VideoBox } from "../lib/boxes";
 import { useLiveKitRoom } from "../hooks/useLiveKitRoom";
 import { CHARACTER_EVENT, CHARACTER_TOPIC, HOST_IDENTITY } from "../lib/config";
 import type { CharacterClaimMessage } from "../types";
+import { useBroadcastNotice } from "../hooks/useBroadcastNotice";
 import "../App.css";
 
 interface Claim {
@@ -97,6 +98,11 @@ export default function Guest() {
 
   const isErrored = status.startsWith("error:");
   const hasHost = tiles.has(HOST_IDENTITY);
+  const countdown = useBroadcastNotice();
+  const countdownText = countdown.upcoming
+    ? `133 Best Part Moments is not broadcasting. The next show will be in ` +
+      `${countdown.days} days ${countdown.hours} hours ${countdown.minutes} minutes ${countdown.seconds} seconds`
+    : "";
 
   const handleBoxActivate = useCallback((box: VideoBox) => {
     // The character box: claim flow goes here once the screen region is tuned.
@@ -146,6 +152,9 @@ export default function Guest() {
             ),
           )}
         </div>
+        {!hasHost && countdown.upcoming && (
+          <div id="broadcast-notice">{countdownText}</div>
+        )}
         {/*
               <button
           type="button"
