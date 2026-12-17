@@ -100,7 +100,7 @@ export default function Guest() {
   const hasHost = tiles.has(HOST_IDENTITY);
   const countdown = useBroadcastNotice();
   const countdownText = countdown.upcoming
-    ? `133 Best Part Moments is not broadcasting. The next show will be in ` +
+    ? `133 Best Party Moments is not broadcasting. The next show will be in ` +
       `${countdown.days} days ${countdown.hours} hours ${countdown.minutes} minutes ${countdown.seconds} seconds`
     : "";
 
@@ -144,7 +144,10 @@ export default function Guest() {
             tile.identity === HOST_IDENTITY ? (
               <ParticipantTile key={tile.identity} {...tile} host>
                 {(videoEl) => (
-                  <VideoFrameOverlay videoEl={videoEl} onBoxActivate={handleBoxActivate} />
+                  <VideoFrameOverlay
+                    videoEl={videoEl}
+                    onBoxActivate={handleBoxActivate}
+                  />
                 )}
               </ParticipantTile>
             ) : (
