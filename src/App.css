@@ -257,6 +257,14 @@ footer button {
   padding: 14px 28px;
 }
 
+/* Small release affordance for the guest currently claiming the character */
+.disconnect-character {
+  align-self: center;
+  font-size: 11px;
+  padding: 4px 10px;
+  min-width: 0;
+}
+
 .horn-main {
   flex: 1;
   display: flex;

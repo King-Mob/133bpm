@@ -243,11 +243,18 @@ export function useLiveKitRoom(options: UseLiveKitRoomOptions = {}) {
         await roomRef.current?.disconnect();
     }, []);
 
-    const sendData = useCallback(async (data: unknown, options?: { topic?: string }) => {
+    const sendData = useCallback(async (
+        data: unknown,
+        options?: { topic?: string; destinationIdentities?: string[] },
+    ) => {
         const room = roomRef.current;
         if (!room) return;
         const bytes = new TextEncoder().encode(JSON.stringify(data));
-        await room.localParticipant.publishData(bytes, { reliable: true, topic: options?.topic });
+        await room.localParticipant.publishData(bytes, {
+            reliable: true,
+            topic: options?.topic,
+            destinationIdentities: options?.destinationIdentities,
+        });
     }, []);
 
     // auto-connect once per mounted instance; the cleanup resets the ref so

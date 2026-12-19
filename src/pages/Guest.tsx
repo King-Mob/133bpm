@@ -113,10 +113,8 @@ export default function Guest() {
   // the look; it returns with the screen-to-button mapping.
   void connected;
   void connect;
-  void isMine;
   void taken;
   void claimCharacter;
-  void releaseCharacter;
   void isErrored;
 
   /*
@@ -157,6 +155,16 @@ export default function Guest() {
         </div>
         {!hasHost && countdown.upcoming && (
           <div id="broadcast-notice">{countdownText}</div>
+        )}
+        {isMine && (
+          <button
+            type="button"
+            className="danger disconnect-character"
+            disabled={!connected}
+            onClick={() => void releaseCharacter()}
+          >
+            disconnect from character
+          </button>
         )}
         {/*
               <button
