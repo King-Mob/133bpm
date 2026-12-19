@@ -191,14 +191,24 @@ main {
   display: none;
 }
 /* Guest stage: when the host is publishing, their video fills the viewport.
-   The page is pinned to exactly 100vh and the flex min-heights cleared so the
-   video row can never push the page past the viewport: a too-wide window
-   letterboxes at the sides instead of scrolling. */
-.page:has(main > .grid.stage) {
+   The page is pinned to exactly the viewport and the flex min-heights cleared
+   so the video row can never push the page past it: a too-wide window
+   letterboxes at the sides instead of scrolling. Guest.tsx sets .stage on the
+   page when the host publishes — plain class instead of :has() because Safari
+   only supports :has() from 15.4. 100dvh for iOS Safari, whose 100vh spans
+   the collapsed toolbar; the 100vh line is the older-Safari fallback. */
+.page.stage {
   height: 100vh;
 }
 
-main:has(> .grid.stage) {
+/* @supports guard: lightningcss would strip a bare 100vh line as overridden */
+@supports (height: 100dvh) {
+  .page.stage {
+    height: 100dvh;
+  }
+}
+
+.page.stage main {
   padding: 0;
   gap: 0;
   min-height: 0;

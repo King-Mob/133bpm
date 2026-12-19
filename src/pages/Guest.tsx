@@ -126,7 +126,7 @@ export default function Guest() {
 */
 
   return (
-    <div className="page">
+    <div className={hasHost ? "page stage" : "page"}>
       <main>
         {/* Hidden while reviewing the look; connection status comes back with
             the screen-to-button mapping.
