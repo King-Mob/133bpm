@@ -45,8 +45,8 @@ export function useBroadcastNotice(): BroadcastCountdown {
     if (targetMs === null) return;
     const update = () => {
       const target = Temporal.Instant.fromEpochMilliseconds(targetMs);
-      const dur = target.until(Temporal.Now.instant()).abs();
-      const r = dur.round({ largestUnit: "day", smallestUnit: "second" });
+      const dur = Temporal.Now.instant().until(target);
+      const r = dur.abs().round({ largestUnit: "day", smallestUnit: "second" });
       setRemaining({
         days: r.days,
         hours: r.hours,
