@@ -21,9 +21,9 @@ export const VIDEO_BOXES: VideoBox[] = [
     label: 'character',
     // The screen visible in the host's frame:
     // top-left ~60% across and 60% down, bottom-right ~90% across and 80% down.
-    x1: 0.6,
-    y1: 0.45,
-    x2: 0.9,
-    y2: 0.85,
+    x1: 0.5,
+    y1: 0.6,
+    x2: 0.85,
+    y2: 0.98,
   },
 ];
