@@ -10,7 +10,7 @@ export const HOST_IDENTITY = 'host';
 // Next scheduled broadcast, shown as a live countdown on /guest when the host
 // is not on camera. Edit this ISO string for each show: a timezone is required
 // so the show time is unambiguous (offset like -05:00, or [America/New_York]).
-// When the date has passed, the notice disappears.
+
 export const NEXT_SHOW_UTC = "2026-12-20T20:00:00-00:00[Europe/London]";
 
 // Data-track event used to trigger the party horn on /horn.
