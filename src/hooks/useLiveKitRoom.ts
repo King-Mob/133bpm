@@ -47,6 +47,24 @@ export function useLiveKitRoom(options: UseLiveKitRoomOptions = {}) {
     const [myIdentity, setMyIdentity] = useState<string | null>(null);
     const facingModeRef = useRef<FacingMode>('user');
     const autoConnectedRef = useRef(false);
+    // Autoplay policy: remote audio elements attached before the user's first
+    // gesture stay paused. Clicking anywhere (the character box is a natural
+    // first click) unblocks them, so track attach order no longer decides
+    // who hears the stream.
+    const audioUnlockedRef = useRef(false);
+    const unlockAudio = useCallback(() => {
+        if (audioUnlockedRef.current) return;
+        audioUnlockedRef.current = true;
+        document
+            .querySelectorAll<HTMLAudioElement>('audio[autoplay]')
+            .forEach((el) => void el.play().catch(() => {}));
+    }, []);
+    useEffect(() => {
+        document.addEventListener('pointerdown', unlockAudio, { capture: true });
+        return () => {
+            document.removeEventListener('pointerdown', unlockAudio, { capture: true });
+        };
+    }, [unlockAudio]);
 
     const upsertTile = useCallback((identity: string, updater: (tile: TileState) => TileState) => {
         setTiles((prev) => {

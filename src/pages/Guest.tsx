@@ -104,17 +104,21 @@ export default function Guest() {
       `${countdown.days} days ${countdown.hours} hours ${countdown.minutes} minutes ${countdown.seconds} seconds`
     : "";
 
-  const handleBoxActivate = useCallback((box: VideoBox) => {
-    // The character box: claim flow goes here once the screen region is tuned.
-    console.log("box activated", box.id);
-  }, []);
+  const handleBoxActivate = useCallback(
+    (box: VideoBox) => {
+      if (box.id !== "character") return;
+      // Not connected: sendData would silently no-op and toggleMic would
+      // still fire a permission prompt. Taken by someone else: the arbiter
+      // would reject, so don't even ask for the mic.
+      if (!connected || taken) return;
+      void claimCharacter();
+    },
+    [connected, taken, claimCharacter],
+  );
 
   // Everything below is referenced only by JSX commented out while reviewing
   // the look; it returns with the screen-to-button mapping.
-  void connected;
   void connect;
-  void taken;
-  void claimCharacter;
   void isErrored;
 
   /*
@@ -156,6 +160,13 @@ export default function Guest() {
         {!hasHost && countdown.upcoming && (
           <div id="broadcast-notice">{countdownText}</div>
         )}
+        <div className="status" style={{ marginTop: 8 }}>
+          {taken
+            ? isMine
+              ? "🎤 you are the character — talk!"
+              : `character claimed by ${claim.name}`
+            : "character is free"}
+        </div>
         {isMine && (
           <button
             type="button"

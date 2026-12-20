@@ -31,6 +31,10 @@ export function ParticipantTile({
     const el = audioRef.current;
     if (!el || !audioTrack) return;
     audioTrack.attach(el);
+    // Autoplay policy may hold this element paused (attached before the user's
+    // first gesture). useLiveKitRoom retries every audio element on the first
+    // pointerdown; this play() covers tracks attached after that.
+    void el.play().catch(() => {});
     return () => {
       audioTrack.detach(el);
     };
