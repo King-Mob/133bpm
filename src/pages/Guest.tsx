@@ -103,7 +103,7 @@ export default function Guest() {
     ? `133 Best Party Moments is not broadcasting. The next show will be in ` +
       `${countdown.days} days ${countdown.hours} hours ${countdown.minutes} minutes ${countdown.seconds} seconds`
     : `133 Best Party Moments is not broadcasting. The last show was ` +
-      `${countdown.days} days ${countdown.hours} hours ${countdown.minutes} minutes ago`;
+      `${countdown.days} days ${countdown.hours} hours ${countdown.minutes} minutes ${countdown.seconds} seconds ago`;
 
   const handleBoxActivate = useCallback(
     (box: VideoBox) => {
