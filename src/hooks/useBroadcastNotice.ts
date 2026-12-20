@@ -1,8 +1,10 @@
 // Live countdown to the next scheduled broadcast (NEXT_SHOW_UTC in
 // lib/config.ts), rendered on /guest when the host isn't on camera. Uses
-// Temporal to parse the show date and diff it; re-renders every second, and
-// drops the notice once the date has passed. The polyfill backs Safari before
-// 26.2, the first release with native Temporal; import only the piece used.
+// Temporal to parse the show date and diff it; re-renders every second.
+// upcoming === true counts down to the show; once the date has passed the same
+// fields report elapsed time since it, and Guest renders "the last show was
+// … ago". The polyfill backs Safari before 26.2, the first release with
+// native Temporal; import only the piece used.
 import { Temporal } from "temporal-polyfill";
 import { useEffect, useState } from "react";
 import { NEXT_SHOW_UTC } from "../lib/config";
@@ -12,7 +14,7 @@ export interface BroadcastCountdown {
   hours: number;
   minutes: number;
   seconds: number;
-  /** false once NEXT_SHOW_UTC is in the past — the notice should disappear */
+  /** false once NEXT_SHOW_UTC is in the past — the fields are elapsed time */
   upcoming: boolean;
 }
 

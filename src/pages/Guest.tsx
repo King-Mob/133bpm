@@ -102,7 +102,8 @@ export default function Guest() {
   const countdownText = countdown.upcoming
     ? `133 Best Party Moments is not broadcasting. The next show will be in ` +
       `${countdown.days} days ${countdown.hours} hours ${countdown.minutes} minutes ${countdown.seconds} seconds`
-    : "";
+    : `133 Best Party Moments is not broadcasting. The last show was ` +
+      `${countdown.days} days ${countdown.hours} hours ${countdown.minutes} minutes ago`;
 
   const handleBoxActivate = useCallback(
     (box: VideoBox) => {
@@ -157,7 +158,7 @@ export default function Guest() {
             ),
           )}
         </div>
-        {!hasHost && countdown.upcoming && (
+        {!hasHost && (
           <div id="broadcast-notice">{countdownText}</div>
         )}
         <div className="status" style={{ marginTop: 8 }}>
